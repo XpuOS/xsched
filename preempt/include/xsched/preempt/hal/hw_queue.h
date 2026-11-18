@@ -33,6 +33,17 @@ public:
     /// are flushed when deactivating the HwQueue, or killed when interrupting the HwQueue.
     virtual void Synchronize() = 0;
 
+    /// Called after software submission is paused and Deactivate/Interrupt (if applicable).
+    /// Wait until this backend's suspension boundary is established. This does not mark
+    /// commands completed, discard retained work, or imply that all device engines are idle.
+    /// May be called repeatedly before Resume; must not require Resume on this queue to return.
+    /// The default retains the drain/flush/kill behavior of existing backends. Backends that
+    /// preserve stopped in-flight work must override it instead of waiting for completion.
+    virtual void SynchronizeOnSuspend() { Synchronize(); }
+
+    /// Whether resume can discard retained in-flight work.
+    virtual bool SupportResumeDropCommands() const { return true; }
+
     /// @brief Level-2 (kPreemptLevelDeactivate) interface. Deactivate the HwQueue to prevent new
     /// in-flight HwCommands in this HwQueue from being fetched and executed by the hardware. Can
     /// be implemented by stalling HwCommand dequeuing, or flushing away the in-flight HwCommands.
@@ -82,6 +93,8 @@ public:
     STATIC_CLASS(HwQueueManager);
 
     static XResult Add(HwQueueHandle hwq_h, std::function<std::shared_ptr<HwQueue>()> create);
+    static XResult Add(HwQueueHandle hwq_h, std::function<std::shared_ptr<HwQueue>()> create,
+                       bool require_new);
     static XResult Del(HwQueueHandle hwq_h);
     static std::shared_ptr<HwQueue> Get(HwQueueHandle hwq_h);
     static std::shared_ptr<XQueue> GetXQueue(HwQueueHandle hwq_h);

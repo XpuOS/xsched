@@ -84,10 +84,10 @@ XSched is a preemptive scheduling framework for diverse XPUs (referring to vario
     <td align="center">❌</td>
   </tr>
   <tr>
-    <td align="center" rowspan="4"><a href="platforms/cuda">CUDA</a></td>
+    <td align="center" rowspan="5"><a href="platforms/cuda">CUDA</a></td>
     <td align="center">NVIDIA Ampere GPUs (sm86)</td>
-    <td align="center" rowspan="4">✅</td>
-    <td align="center" rowspan="4">✅</td>
+    <td align="center" rowspan="5">✅</td>
+    <td align="center" rowspan="5">✅</td>
     <td align="center">🚧</td>
     <td align="center">🚧</td>
   </tr>
@@ -100,6 +100,11 @@ XSched is a preemptive scheduling framework for diverse XPUs (referring to vario
     <td align="center">NVIDIA Kepler GPUs (sm35)</td>
     <td align="center">✅</td>
     <td align="center">❌</td>
+  </tr>
+  <tr>
+    <td align="center">NVIDIA Blackwell GPUs (sm120)</td>
+    <td align="center">❌</td>
+    <td align="center"><a href="platforms/cuda/BLACKWELL_LV3.md">🚧 CHANNEL, opt-in</a></td>
   </tr>
   <tr>
     <td align="center">Other NVIDIA GPUs</td>
