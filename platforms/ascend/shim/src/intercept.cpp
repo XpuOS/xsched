@@ -2408,7 +2408,11 @@ DEFINE_EXPORT_C_REDIRECT_CALL(NnOp::nnQuantMatmulAllReduceGetWorkspaceSize, acln
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 
-static const std::unordered_map<std::string, void *> intercept_symbol_map = {
+static const std::unordered_map<std::string, void *> &GetInterceptSymbolMap()
+{
+    // dlsym() can be called by other DSOs before our constructors run
+    // and after our destructors, so initialise on first use and never free.
+    static const auto *symbols = new std::unordered_map<std::string, void *> {
     DLSYM_INTERCEPT_ENTRY(aclFloat16ToFloat),
     DLSYM_INTERCEPT_ENTRY(aclFloatToFloat16),
     DLSYM_INTERCEPT_ENTRY(aclCreateDataBuffer),
@@ -4803,14 +4807,20 @@ static const std::unordered_map<std::string, void *> intercept_symbol_map = {
     DLSYM_INTERCEPT_ENTRY(aclnnMoeDistributeCombineV4GetWorkspaceSize),
     DLSYM_INTERCEPT_ENTRY(aclnnQuantMatmulAllReduceGetWorkspaceSize),
 };
+    return *symbols;
+}
 
 #pragma GCC diagnostic pop
 
-DLSYM_INTERCEPT_LIB(intercept_libs,
-    "libascendcl.so",
-    "libacl_op_compiler.so",
-    "libacl_cblas.so",
-    "libnnopbase.so",
-    "libopapi.so"
-);
-DEFINE_DLSYM_INTERCEPT(intercept_symbol_map, intercept_libs);
+static const std::vector<std::string> &GetInterceptLibs()
+{
+    static const std::vector<std::string> libs = {
+        "libascendcl.so",
+        "libacl_op_compiler.so",
+        "libacl_cblas.so",
+        "libnnopbase.so",
+        "libopapi.so"
+    };
+    return libs;
+}
+DEFINE_DLSYM_INTERCEPT(GetInterceptSymbolMap(), GetInterceptLibs());
