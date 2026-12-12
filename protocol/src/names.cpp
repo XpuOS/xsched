@@ -17,6 +17,7 @@ static const std::map<XPlatform, const std::string> &PlatformNames() {
         { kPlatformAscend   , "Ascend"    },
         { kPlatformOpenCL   , "OpenCL"    },
         { kPlatformLevelZero, "LevelZero" },
+        { kPlatformMACA     , "MACA"      },
         // NEW_PLATFORM: New platform names go here.
     };
     return kPlatformNames;

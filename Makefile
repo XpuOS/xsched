@@ -10,7 +10,7 @@ SHIM_SOFTLINK		= ON
 # BUILD_TEST		= ON / OFF : build test cases
 BUILD_TEST			= OFF
 
-# PLATFORM			= NONE / ascend / corex / cuda / cudla / hip / levelzero / opencl / vpi / template
+# PLATFORM			= NONE / ascend / corex / cuda / cudla / hip / levelzero / maca / opencl / vpi / template
 PLATFORM			= NONE
 
 ifeq (${OS}, Windows_NT)
@@ -85,6 +85,14 @@ hip:
 levelzero:
 	${MAKE} clean
 	${MAKE} PLATFORM=levelzero
+
+.PHONY: maca
+maca:
+ifneq ($(SHIM_SOFTLINK),OFF)
+	$(error MACA does not support shim symlinks. Use "make maca SHIM_SOFTLINK=OFF")
+endif
+	${MAKE} clean
+	${MAKE} PLATFORM=maca
 
 .PHONY: opencl
 opencl:
