@@ -33,6 +33,7 @@ typedef enum {
     kPlatformAscend    = 5,
     kPlatformOpenCL    = 6,
     kPlatformLevelZero = 7,
+    kPlatformMACA      = 8,
 } XPlatform;
 
 typedef enum {

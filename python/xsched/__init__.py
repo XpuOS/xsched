@@ -31,6 +31,7 @@ class XPlatform(IntEnum):
     kPlatformAscend    = 5
     kPlatformOpenCL    = 6
     kPlatformLevelZero = 7
+    kPlatformMACA      = 8
 
 
 class XDeviceType(IntEnum):

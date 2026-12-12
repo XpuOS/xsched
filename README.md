@@ -136,6 +136,14 @@ XSched is a preemptive scheduling framework for diverse XPUs (referring to vario
     <td align="center">❌</td>
   </tr>
   <tr>
+    <td align="center" rowspan="1"><a href="platforms/maca">MACA</a></td>
+    <td align="center">MetaX GPUs</td>
+    <td align="center" rowspan="1">✅</td>
+    <td align="center" rowspan="1">✅</td>
+    <td align="center">❌</td>
+    <td align="center">❌</td>
+  </tr>
+  <tr>
     <td align="center" rowspan="4"><a href="platforms/opencl">OpenCL</a></td>
     <td align="center">NVIDIA GPUs</td>
     <td align="center" rowspan="4">✅</td>
@@ -196,10 +204,13 @@ make
 make INSTALL_PATH=/path/to/install
 
 # build XSched along with platform-specific components (HAL, Shim, etc.)
-make cuda # or corex, hip, levelzero, opencl, ascend, cudla, vpi
+make cuda # or corex, hip, levelzero, maca, opencl, ascend, cudla, vpi
 # or specify PLATFORM
 make PLATFORM=cuda
 make PLATFORM="cuda levelzero opencl" # build multiple platforms at once
+
+# MACA does not support shim symlinks
+make maca SHIM_SOFTLINK=OFF
 ```
 
 
