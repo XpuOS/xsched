@@ -140,7 +140,7 @@ XSched is a preemptive scheduling framework for diverse XPUs (referring to vario
     <td align="center">MetaX GPUs</td>
     <td align="center" rowspan="1">✅</td>
     <td align="center" rowspan="1">✅</td>
-    <td align="center">❌</td>
+    <td align="center">🔘</td>
     <td align="center">❌</td>
   </tr>
   <tr>
