@@ -20,6 +20,8 @@ Thanks to everyone who has contributed to this project!
 | Jiamin Liu | [@od-liu](https://github.com/od-liu) | IPADS, SJTU |
 | Zihan Tang | [@tang-mouren](https://github.com/tang-mouren) | IPADS, SJTU |
 
+**IPADS, SJTU** — Institute of Parallel and Distributed Systems, Shanghai Jiao Tong University.
+
 ## Acknowledgements
 
 Special thanks to everyone who has reported issues, provided feedback,
