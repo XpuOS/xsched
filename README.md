@@ -11,6 +11,7 @@
 
 ## Latest News
 
+- [2026/12] XSched adds support for MACA ([MetaX](https://www.metax-tech.com/en)) GPUs.
 - [2026/06] XSched supports CUDA Graph (compatible with TSG-based Level-3 preemption).
 - [2026/06] XSched adds support for CoreX ([Iluvatar](https://www.iluvatar.com/)) GPUs.
 - [2025/08] We migrated XSched to Windows and completed validation on CUDA, LevelZero, and OpenCL.
