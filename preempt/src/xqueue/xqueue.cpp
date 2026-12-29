@@ -65,7 +65,7 @@ XResult XQueueManager::Del(XQueueHandle xq_h)
 
     // Wait for all commands to finish to prevent the launch worker from launching
     // commands on the HwQueue after the XQueue is deleted from the XQueueManager.
-    xq_shptr->Resume(kQueueResumeFlagNone);
+    xq_shptr->PrepareForDestroy();
     xq_shptr->WaitAll();
     return kXSchedSuccess;
 }
@@ -385,6 +385,9 @@ EXPORT_C_FUNC XResult XQueueResume(XQueueHandle xq, int64_t flags)
         XWARN("XQueue with handle 0x" FMT_64X " does not exist", xq);
         return kXSchedErrorNotFound;
     }
+    if ((flags & kQueueResumeFlagDropCommands) &&
+        !xq_shptr->GetFeatures(kQueueFeatureResumeDropCommands))
+        return kXSchedErrorNotSupported;
     xq_shptr->Resume(flags);
     return kXSchedSuccess;
 }
